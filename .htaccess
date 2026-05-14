@@ -1,0 +1,35 @@
+# Réécriture d'URL pour l'application Parc Automobile
+RewriteEngine On
+
+# Empêcher l'accès aux dossiers sensibles
+RewriteRule ^configuration/.*$ - [F,L]
+RewriteRule ^librairies/.*$ - [F,L]
+RewriteRule ^logs_systeme/.*$ - [F,L]
+RewriteRule ^base_donnees/.*\.sql$ - [F,L]
+RewriteRule ^inclusion/.*$ - [F,L]
+
+# Réécriture des URLs amicales
+RewriteRule ^vehicule/([0-9]+)$ vehicules/fiche_vehicule.php?id=$1 [L,QSA]
+RewriteRule ^conducteur/([0-9]+)$ conducteurs/fiche_conducteur.php?id=$1 [L,QSA]
+RewriteRule ^mission/([0-9]+)$ missions/fiche_mission.php?id=$1 [L,QSA]
+
+# Protection des fichiers sensibles
+<FilesMatch "\.(sql|log|ini|conf)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Compression GZIP
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json
+</IfModule>
+
+# Cache navigateur
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpg "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+</IfModule>
